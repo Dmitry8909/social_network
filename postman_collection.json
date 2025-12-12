@@ -1,0 +1,414 @@
+{
+  "info": {
+    "name": "OTUS Highload Architect",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "API сервиса социальных сетей"
+  },
+  "item": [
+    {
+      "name": "1. Login — Упрощённая аутентификация",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"password\": \"secret\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "description": "Упрощённая аутентификация по ID и паролю. Возвращает токен.\n\n**Response 200**: {\"token\": \"...\"}\n**400**: Невалидные данные\n**404**: Пользователь не найден"
+      },
+      "response": [
+        {
+          "name": "Successful Login",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"password\": \"secret\"\n}"
+            },
+            "url": "{{base_url}}/login"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"token\": \"e4d2e6b0-cde2-42c5-aac3-0b8316f21e58\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Register — Регистрация пользователя",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Иван\",\n  \"second_name\": \"Иванов\",\n  \"birthdate\": \"1990-01-01\",\n  \"biography\": \"Люблю программирование\",\n  \"city\": \"Москва\",\n  \"password\": \"secret\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/user/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "user",
+            "register"
+          ]
+        },
+        "description": "Регистрация нового пользователя.\n\n**Response 200**: {\"user_id\": \"...\"}\n**400**: Невалидные данные\n**500/503**: Ошибка сервера"
+      }
+    },
+    {
+      "name": "3. Get User — Получение анкеты пользователя",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/user/get/123e4567-e89b-12d3-a456-426614174000",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "user",
+            "get",
+            "123e4567-e89b-12d3-a456-426614174000"
+          ],
+          "variable": [
+            {
+              "key": "user_id",
+              "value": "123e4567-e89b-12d3-a456-426614174000"
+            }
+          ]
+        },
+        "description": "Получение анкеты пользователя по ID.\n\n**Response 200**: Данные пользователя\n**404**: Анкета не найдена"
+      }
+    },
+    {
+      "name": "4. Search Users — Поиск анкет",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/user/search?first_name=Иван&last_name=Иванов",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "user",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "first_name",
+              "value": "Иван"
+            },
+            {
+              "key": "last_name",
+              "value": "Иванов"
+            }
+          ]
+        },
+        "description": "Поиск пользователей по имени и фамилии.\n\n**Параметры**: \n- first_name (required)\n- last_name (required)\n\n**Response 200**: Массив анкет"
+      }
+    },
+    {
+      "name": "5. Add Friend — Добавить друга",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/friend/set/123e4567-e89b-12d3-a456-426614174001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "friend",
+            "set",
+            "123e4567-e89b-12d3-a456-426614174001"
+          ],
+          "variable": [
+            {
+              "key": "user_id",
+              "value": "123e4567-e89b-12d3-a456-426614174001"
+            }
+          ]
+        },
+        "description": "Добавление пользователя в друзья. Требует авторизации (Bearer-токен).\n\n**401**: Неавторизованный доступ\n**200**: Друг добавлен"
+      }
+    },
+    {
+      "name": "6. Delete Friend — Удалить из друзей",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/friend/delete/123e4567-e89b-12d3-a456-426614174001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "friend",
+            "delete",
+            "123e4567-e89b-12d3-a456-426614174001"
+          ]
+        },
+        "description": "Удаление пользователя из друзей. Требует авторизации."
+      }
+    },
+    {
+      "name": "7. Create Post — Создать пост",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Это мой первый пост!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/post/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "post",
+            "create"
+          ]
+        },
+        "description": "Создание нового поста. Возвращает ID поста как plain text.\n\n**Response 200**: \"1d535fd6-...\"\n**401**: Неавторизованный доступ"
+      }
+    },
+    {
+      "name": "8. Update Post — Обновить пост",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"1d535fd6-7521-4cb1-aa6d-031be7123c4d\",\n  \"text\": \"Обновлённый текст поста\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/post/update",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "post",
+            "update"
+          ]
+        },
+        "description": "Обновление поста по ID. Автор посту должен совпадать с текущим пользователем."
+      }
+    },
+    {
+      "name": "9. Delete Post — Удалить пост",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/post/delete/1d535fd6-7521-4cb1-aa6d-031be7123c4d",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "post",
+            "delete",
+            "1d535fd6-7521-4cb1-aa6d-031be7123c4d"
+          ]
+        },
+        "description": "Удаление поста по ID. Только автор может удалить."
+      }
+    },
+    {
+      "name": "10. Get Post — Получить пост",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/post/get/1d535fd6-7521-4cb1-aa6d-031be7123c4d",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "post",
+            "get",
+            "1d535fd6-7521-4cb1-aa6d-031be7123c4d"
+          ]
+        },
+        "description": "Получение поста по ID.\n\n**Response 200**: {\"id\": \"...\", \"text\": \"...\", \"author_user_id\": \"...\"}"
+      }
+    },
+    {
+      "name": "11. Post Feed — Лента постов друзей",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/post/feed?offset=0&limit=10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "post",
+            "feed"
+          ],
+          "query": [
+            {
+              "key": "offset",
+              "value": "0"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Получение ленты постов от друзей.\n\n**Параметры**: offset (по умолчанию 0), limit (по умолчанию 10)"
+      }
+    },
+    {
+      "name": "12. Send Message — Отправить сообщение",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Привет, как дела?\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/dialog/123e4567-e89b-12d3-a456-426614174001/send",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "dialog",
+            "123e4567-e89b-12d3-a456-426614174001",
+            "send"
+          ]
+        },
+        "description": "Отправка сообщения другому пользователю. ID собеседника в пути."
+      }
+    },
+    {
+      "name": "13. Get Dialog — Получить диалог",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/dialog/123e4567-e89b-12d3-a456-426614174001/list",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "dialog",
+            "123e4567-e89b-12d3-a456-426614174001",
+            "list"
+          ]
+        },
+        "description": "Получение истории сообщений с пользователем."
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
